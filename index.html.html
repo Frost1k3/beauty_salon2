@@ -1,0 +1,551 @@
+<html lang="ru"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SALON — Салон красоты</title>
+    <meta name="theme-color" content="#0ea5e9">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="min-h-screen bg-white text-slate-900 antialiased selection:bg-cyan-100 selection:text-cyan-900" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial">
+    <!-- Top bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200/70">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between py-3">
+          <div class="flex items-center gap-3">
+            <div class="h-8 w-8 rounded-md bg-cyan-600 text-white flex items-center justify-center tracking-tight text-sm font-medium">SB</div>
+            <div class="text-xl sm:text-2xl tracking-tight font-semibold">SALON</div>
+          </div>
+          <div class="hidden md:flex items-center gap-3 flex-1 max-w-xl mx-6">
+            <div class="relative flex-1">
+              <input id="searchInput" type="text" placeholder="Поиск услуг, мастеров, процедур..." class="w-full rounded-lg border border-slate-200 bg-white pl-10 pr-3 py-2.5 text-[15px] placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-cyan-100 focus:border-cyan-400 transition">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                <i data-lucide="search" class="h-4.5 w-4.5"></i>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="favOnlyToggle" class="group inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[14px] font-medium text-slate-700 hover:border-cyan-300 hover:bg-cyan-50/70 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition" aria-pressed="false">
+              <span class="relative flex items-center justify-center">
+                <span class="absolute h-4.5 w-4.5 rounded-full bg-red-500/10 scale-0 group-aria-pressed:scale-100 transition-transform"></span>
+                <i data-lucide="heart" class="h-4.5 w-4.5 text-slate-600 group-aria-pressed:text-red-600"></i>
+              </span>
+              <span class="hidden sm:inline">Только избранные</span>
+              <span class="sm:hidden">Избранные</span>
+            </button>
+            <button id="openMobileSearch" class="md:hidden inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white h-10 w-10 hover:border-cyan-300 hover:bg-cyan-50 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition" aria-label="Открыть поиск">
+              <i data-lucide="search" class="h-5 w-5 text-slate-700"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile search -->
+      <div id="mobileSearchBar" class="md:hidden border-t border-slate-200/80 hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <div class="relative">
+            <input id="searchInputMobile" type="text" placeholder="Поиск услуг, мастеров, процедур..." class="w-full rounded-lg border border-slate-200 bg-white pl-10 pr-3 py-2.5 text-[15px] placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-cyan-100 focus:border-cyan-400 transition">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <i data-lucide="search" class="h-4.5 w-4.5"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-8">
+      <div class="flex flex-col gap-3">
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl tracking-tight font-semibold">Ваш салон красоты</h1>
+        <p class="text-slate-600 text-[15px]">Добавляйте услуги в избранное, читайте и оставляйте отзывы. Онлайн‑запись и опытные мастера.</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="mt-6 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-category="all" class="cat-btn inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[14px] font-medium text-slate-700 hover:border-cyan-300 hover:bg-cyan-50 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition aria-selected:ring-4 aria-selected:ring-cyan-100 aria-selected:border-cyan-500 aria-selected:text-cyan-700 aria-selected:bg-cyan-50">Все</button>
+          <button data-category="hair" class="cat-btn inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[14px] font-medium text-slate-700 hover:border-cyan-300 hover:bg-cyan-50 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition">Волосы</button>
+          <button data-category="nails" class="cat-btn inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[14px] font-medium text-slate-700 hover:border-cyan-300 hover:bg-cyan-50 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition">Ногти</button>
+          <button data-category="skin" class="cat-btn inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[14px] font-medium text-slate-700 hover:border-cyan-300 hover:bg-cyan-50 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition">Лицо</button>
+          <button data-category="massage" class="cat-btn inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[14px] font-medium text-slate-700 hover:border-cyan-300 hover:bg-cyan-50 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition">Массаж</button>
+          <button data-category="men" class="cat-btn inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[14px] font-medium text-slate-700 hover:border-cyan-300 hover:bg-cyan-50 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition">Мужское</button>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <div class="text-[13px] text-slate-500">Работаем ежедневно. Цены указаны в рублях.</div>
+          <div class="hidden sm:flex items-center gap-2 text-[13px] text-slate-500">
+            <i data-lucide="calendar-check" class="h-4 w-4"></i>
+            <span>Онлайн‑запись</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-6 mb-24">
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      <div id="emptyState" class="hidden">
+        <div class="border border-slate-200 rounded-xl p-8 text-center">
+          <div class="mx-auto h-12 w-12 rounded-lg bg-slate-100 flex items-center justify-center mb-3">
+            <i data-lucide="search-x" class="h-6 w-6 text-slate-500"></i>
+          </div>
+          <div class="text-lg font-medium tracking-tight">Ничего не найдено</div>
+          <div class="text-[14px] text-slate-500 mt-1">Попробуйте изменить запрос или фильтры.</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="fixed inset-0 z-50 hidden">
+      <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"></div>
+      <div class="relative h-full w-full flex items-end sm:items-center justify-center p-4">
+        <div class="w-full sm:max-w-lg rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden">
+          <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+            <div class="flex items-center gap-2">
+              <div class="h-9 w-9 rounded-md bg-cyan-600 text-white flex items-center justify-center text-sm font-medium tracking-tight">SB</div>
+              <div>
+                <div id="modalProductName" class="font-semibold tracking-tight"></div>
+                <div id="modalProductMeta" class="text-[13px] text-slate-500"></div>
+              </div>
+            </div>
+            <button id="closeReview" class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-100">
+              <i data-lucide="x" class="h-5 w-5"></i>
+            </button>
+          </div>
+          <div class="px-5 py-4 grid grid-cols-1 gap-4 sm:grid-cols-5">
+            <div class="sm:col-span-3">
+              <div class="mb-2 text-[13px] text-slate-500">Отзывы</div>
+              <div id="reviewList" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                <!-- Reviews injected here -->
+              </div>
+              <div id="noReviews" class="text-[14px] text-slate-500 border border-dashed border-slate-200 rounded-lg p-4">Отзывов пока нет. Будьте первым!</div>
+            </div>
+            <div class="sm:col-span-2">
+              <div class="mb-2 text-[13px] text-slate-500">Оставить отзыв</div>
+              <form id="reviewForm" class="space-y-3">
+                <div>
+                  <label class="text-[13px] text-slate-600">Оценка</label>
+                  <div id="ratingStars" class="mt-1.5 flex items-center gap-1.5">
+                    <!-- Stars injected -->
+                  </div>
+                </div>
+                <div>
+                  <label for="reviewText" class="text-[13px] text-slate-600">Комментарий</label>
+                  <textarea id="reviewText" rows="4" placeholder="Расскажите о впечатлениях от услуги..." class="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-[14px] placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-cyan-100 focus:border-cyan-400 transition"></textarea>
+                </div>
+                <button class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-600 text-white px-3 py-2.5 text-[14px] font-medium hover:bg-cyan-700 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition">
+                  <i data-lucide="send" class="h-4.5 w-4.5"></i>
+                  Отправить
+                </button>
+              </form>
+              <div class="mt-2 text-[12px] text-slate-400">Публикуя отзыв, вы соглашаетесь с правилами модерации.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-4 right-4 z-50 hidden">
+      <div class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 shadow-lg">
+        <i data-lucide="check-circle" class="h-4.5 w-4.5 text-green-600"></i>
+        <span class="text-[14px] text-slate-700">Сохранено</span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="h-8 w-8 rounded-md bg-cyan-600 text-white flex items-center justify-center tracking-tight text-sm font-medium">SB</div>
+          <div class="text-[15px] text-slate-600">ООО «Салон Бьюти». 9:00–21:00, ежедневно</div>
+        </div>
+        <div class="flex items-center gap-4 text-[14px] text-slate-600">
+          <div class="inline-flex items-center gap-1 hover:text-slate-900 cursor-pointer transition">
+            <i data-lucide="phone" class="h-4.5 w-4.5"></i>
+            <span>8 800 555‑12‑34</span>
+          </div>
+          <div class="hidden sm:block w-px h-5 bg-slate-200"></div>
+          <div class="inline-flex items-center gap-1 hover:text-slate-900 cursor-pointer transition">
+            <i data-lucide="mail" class="h-4.5 w-4.5"></i>
+            <span>hello@salon.ru</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Data (услуги)
+      const PRODUCTS = [
+        {
+          id: 's1',
+          name: 'Женская стрижка + укладка',
+          category: 'hair',
+          price: 2200,
+          tags: ['Волосы', 'Укладка'],
+          img: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1200&auto=format&fit=crop',
+          desc: '60–90 минут'
+        },
+        {
+          id: 's2',
+          name: 'Окрашивание в один тон',
+          category: 'hair',
+          price: 3800,
+          tags: ['Волосы', 'Окрашивание'],
+          img: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop',
+          desc: '120–180 минут'
+        },
+        {
+          id: 's3',
+          name: 'Маникюр классический',
+          category: 'nails',
+          price: 1400,
+          tags: ['Маникюр', 'Гель‑лак'],
+          img: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop',
+          desc: '60 минут'
+        },
+        {
+          id: 's4',
+          name: 'Педикюр SPA',
+          category: 'nails',
+          price: 1900,
+          tags: ['Педикюр', 'SPA'],
+          img: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?q=80&w=1200&auto=format&fit=crop',
+          desc: '75–90 минут'
+        },
+        {
+          id: 's5',
+          name: 'Уход за лицом — чистка',
+          category: 'skin',
+          price: 2500,
+          tags: ['Лицо', 'Уход'],
+          img: 'https://images.unsplash.com/photo-1556228578-4476c3f6a9da?q=80&w=1200&auto=format&fit=crop',
+          desc: '90 минут'
+        },
+        {
+          id: 's6',
+          name: 'Массаж спины',
+          category: 'massage',
+          price: 1800,
+          tags: ['Массаж', 'Расслабление'],
+          img: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=1200&auto=format&fit=crop',
+          desc: '45–60 минут'
+        },
+        {
+          id: 's7',
+          name: 'Оформление бровей и ресниц',
+          category: 'skin',
+          price: 1600,
+          tags: ['Брови', 'Ресницы'],
+          img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1200&auto=format&fit=crop',
+          desc: '45–60 минут'
+        },
+        {
+          id: 's8',
+          name: 'Мужская стрижка',
+          category: 'men',
+          price: 1600,
+          tags: ['Мужское', 'Быстро'],
+          img: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200&auto=format&fit=crop',
+          desc: '40–60 минут'
+        }
+      ];
+
+      // State
+      const LS_FAVS = 'salon_favs_v1';
+      const LS_REVIEWS = 'salon_reviews_v1';
+      let favs = new Set(JSON.parse(localStorage.getItem(LS_FAVS) || '[]'));
+      let reviews = JSON.parse(localStorage.getItem(LS_REVIEWS) || '{}');
+      let activeCategory = 'all';
+      let favOnly = false;
+      let searchQuery = '';
+
+      // Helpers
+      const fmtRub = (n) => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
+      const byId = (id) => document.getElementById(id);
+
+      function saveFavs() {
+        localStorage.setItem(LS_FAVS, JSON.stringify([...favs]));
+      }
+      function saveReviews() {
+        localStorage.setItem(LS_REVIEWS, JSON.stringify(reviews));
+      }
+      function getProductReviews(id) {
+        return reviews[id] || [];
+      }
+      function ratingOf(id) {
+        const list = getProductReviews(id);
+        if (!list.length) return { avg: 0, count: 0 };
+        const avg = list.reduce((s, r) => s + (r.rating || 0), 0) / list.length;
+        return { avg: Math.round(avg * 10) / 10, count: list.length };
+      }
+      function refreshIcons() {
+        lucide.createIcons({
+          attrs: { 'stroke-width': 1.5 }
+        });
+      }
+
+      // Rendering
+      function productCard(p) {
+        const { avg, count } = ratingOf(p.id);
+        const isFav = favs.has(p.id);
+        return `
+          <div class="group relative rounded-xl border border-slate-200 bg-white overflow-hidden hover:shadow-md transition">
+            <div class="absolute top-3 right-3 z-10">
+              <button data-fav="${p.id}" class="fav-btn inline-flex items-center justify-center rounded-full border ${isFav ? 'border-red-200 bg-red-50' : 'border-slate-200 bg-white'} p-2 hover:border-red-300 hover:bg-red-50 focus:outline-none focus:ring-4 focus:ring-red-100 transition" title="${isFav ? 'В избранном' : 'Добавить в избранное'}" aria-pressed="${isFav}">
+                <i data-lucide="heart" class="h-4.5 w-4.5 ${isFav ? 'text-red-600' : 'text-slate-700'}"></i>
+              </button>
+            </div>
+            <div class="aspect-[4/3] bg-slate-50 overflow-hidden">
+              <img src="${p.img}" alt="${p.name}" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+            </div>
+            <div class="p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="text-[13px] text-slate-500">${p.desc}</div>
+                  <h3 class="mt-0.5 text-[16px] sm:text-[17px] font-semibold tracking-tight">${p.name}</h3>
+                </div>
+                <div class="shrink-0 inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1">
+                  <i data-lucide="star" class="h-4 w-4 ${count ? 'text-amber-500' : 'text-slate-400'}"></i>
+                  <span class="text-[13px] text-slate-700">${count ? avg : '—'}</span>
+                  <span class="text-[12px] text-slate-400">(${count})</span>
+                </div>
+              </div>
+              <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                ${p.tags.map(t => `<span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[12px] text-slate-600">${t}</span>`).join('')}
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="text-lg font-semibold tracking-tight">${fmtRub(p.price)}</div>
+                <div class="flex items-center gap-2">
+                  <button data-review="${p.id}" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[14px] text-slate-700 hover:border-cyan-300 hover:bg-cyan-50 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition">
+                    <i data-lucide="message-square" class="h-4.5 w-4.5"></i>
+                    Отзывы
+                  </button>
+                  <button class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-600 text-white px-3 py-2 text-[14px] font-medium hover:bg-cyan-700 focus:outline-none focus:ring-4 focus:ring-cyan-100 transition">
+                    <i data-lucide="calendar" class="h-4.5 w-4.5"></i>
+                    Записаться
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function applyFilters(list) {
+        return list.filter(p => {
+          if (activeCategory !== 'all' && p.category !== activeCategory) return false;
+          if (favOnly && !favs.has(p.id)) return false;
+          if (searchQuery) {
+            const q = searchQuery.toLowerCase();
+            const target = [p.name, p.desc, ...(p.tags || [])].join(' ').toLowerCase();
+            if (!target.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function render() {
+        const grid = byId('productGrid');
+        const items = applyFilters(PRODUCTS);
+        grid.innerHTML = items.map(productCard).join('');
+        byId('emptyState').classList.toggle('hidden', items.length !== 0);
+
+        // Attach events
+        grid.querySelectorAll('.fav-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-fav');
+            if (favs.has(id)) favs.delete(id); else favs.add(id);
+            saveFavs();
+            render();
+          });
+        });
+        grid.querySelectorAll('[data-review]').forEach(btn => {
+          btn.addEventListener('click', () => openReviewModal(btn.getAttribute('data-review')));
+        });
+
+        refreshIcons();
+      }
+
+      // Categories
+      const catButtons = Array.from(document.querySelectorAll('.cat-btn'));
+      function updateCategoryButtons() {
+        catButtons.forEach(b => {
+          const isActive = b.getAttribute('data-category') === activeCategory || (activeCategory === 'all' && b.getAttribute('data-category') === 'all');
+          b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) {
+            b.classList.add('border-cyan-500','bg-cyan-50','text-cyan-700');
+          } else {
+            b.classList.remove('border-cyan-500','bg-cyan-50','text-cyan-700');
+          }
+        });
+      }
+      catButtons.forEach(b => {
+        b.addEventListener('click', () => {
+          activeCategory = b.getAttribute('data-category');
+          updateCategoryButtons();
+          render();
+        });
+      });
+      updateCategoryButtons();
+
+      // Search
+      const searchInputs = [byId('searchInput'), byId('searchInputMobile')].filter(Boolean);
+      searchInputs.forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          searchQuery = e.target.value.trim();
+          // keep both inputs in sync
+          searchInputs.forEach(other => { if (other !== inp) other.value = searchQuery; });
+          render();
+        });
+      });
+
+      // Mobile search toggle
+      const mobileSearchBar = byId('mobileSearchBar');
+      const openMobileSearch = byId('openMobileSearch');
+      if (openMobileSearch) {
+        openMobileSearch.addEventListener('click', () => {
+          const hidden = mobileSearchBar.classList.contains('hidden');
+          mobileSearchBar.classList.toggle('hidden', !hidden);
+          if (hidden) setTimeout(() => byId('searchInputMobile')?.focus(), 0);
+        });
+      }
+
+      // Fav only toggle
+      const favToggle = byId('favOnlyToggle');
+      favToggle.addEventListener('click', () => {
+        favOnly = !favOnly;
+        favToggle.setAttribute('aria-pressed', favOnly ? 'true' : 'false');
+        render();
+      });
+
+      // Reviews Modal
+      let currentProductId = null;
+
+      function openReviewModal(id) {
+        currentProductId = id;
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return;
+
+        byId('modalProductName').textContent = p.name;
+        const r = ratingOf(id);
+        byId('modalProductMeta').textContent = r.count ? `Средняя оценка ${r.avg} • ${r.count} отзыв(а/ов)` : 'Отзывов пока нет';
+
+        renderReviewList(id);
+        setupRatingStars(0);
+        byId('reviewText').value = '';
+
+        const modal = byId('reviewModal');
+        modal.classList.remove('hidden');
+        refreshIcons();
+      }
+
+      function closeReviewModal() {
+        byId('reviewModal').classList.add('hidden');
+      }
+      byId('closeReview').addEventListener('click', closeReviewModal);
+      byId('reviewModal').addEventListener('click', (e) => {
+        if (e.target === byId('reviewModal')) closeReviewModal();
+      });
+
+      function renderReviewList(id) {
+        const list = getProductReviews(id).slice().reverse();
+        const listEl = byId('reviewList');
+        const emptyEl = byId('noReviews');
+        if (!list.length) {
+          listEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+        listEl.innerHTML = list.map(item => {
+          const date = new Date(item.date);
+          const ds = date.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short', year: 'numeric' });
+          return `
+            <div class="rounded-lg border border-slate-200 p-3 bg-white">
+              <div class="flex items-center justify-between">
+                <div class="inline-flex items-center gap-1.5">
+                  <i data-lucide="star" class="h-4 w-4 text-amber-500"></i>
+                  <span class="text-[13px] text-slate-700">${item.rating}.0</span>
+                </div>
+                <div class="text-[12px] text-slate-400">${ds}</div>
+              </div>
+              <div class="mt-2 text-[14px] text-slate-700 leading-relaxed">${escapeHtml(item.text)}</div>
+            </div>
+          `;
+        }).join('');
+        refreshIcons();
+      }
+
+      function setupRatingStars(selected) {
+        const wrap = byId('ratingStars');
+        wrap.innerHTML = '';
+        for (let i = 1; i <= 5; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inline-flex items-center justify-center h-8 w-8 rounded-md border ' +
+                          (i <= selected ? 'border-amber-300 bg-amber-50' : 'border-slate-200 bg-white') +
+                          ' hover:border-amber-300 hover:bg-amber-50 focus:outline-none focus:ring-4 focus:ring-amber-100 transition';
+          btn.dataset.value = i;
+          btn.innerHTML = `<i data-lucide="star" class="h-4.5 w-4.5 ${i <= selected ? 'text-amber-600' : 'text-slate-600'}"></i>`;
+          btn.addEventListener('click', () => {
+            setupRatingStars(i);
+            wrap.dataset.selected = i;
+          });
+          wrap.appendChild(btn);
+        }
+        wrap.dataset.selected = selected || 0;
+        refreshIcons();
+      }
+
+      function showToast(msg = 'Сохранено') {
+        const toast = byId('toast');
+        toast.querySelector('span').textContent = msg;
+        toast.classList.remove('hidden');
+        refreshIcons();
+        setTimeout(() => toast.classList.add('hidden'), 1800);
+      }
+
+      // Submit review
+      byId('reviewForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const stars = parseInt(byId('ratingStars').dataset.selected || '0', 10);
+        const text = byId('reviewText').value.trim();
+        if (!currentProductId) return;
+        if (!stars) {
+          showToast('Поставьте оценку');
+          return;
+        }
+        if (!text) {
+          showToast('Добавьте комментарий');
+          return;
+        }
+        const rec = { rating: stars, text, date: new Date().toISOString() };
+        const list = getProductReviews(currentProductId);
+        list.push(rec);
+        reviews[currentProductId] = list;
+        saveReviews();
+        renderReviewList(currentProductId);
+        const r = ratingOf(currentProductId);
+        byId('modalProductMeta').textContent = r.count ? `Средняя оценка ${r.avg} • ${r.count} отзыв(а/ов)` : 'Отзывов пока нет';
+        showToast('Отзыв добавлен');
+        render(); // update cards rating
+        byId('reviewText').value = '';
+        setupRatingStars(0);
+      });
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"'`=\/]/g, s => ({
+          '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','/':'&#x2F;','`':'&#x60;','=':'&#x3D;'
+        }[s]));
+      }
+
+      // Initialize
+      document.addEventListener('DOMContentLoaded', () => {
+        updateCategoryButtons();
+        render();
+        refreshIcons();
+      });
+    </script>
+  
+</body></html>
